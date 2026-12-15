@@ -1,0 +1,13 @@
+# 파이썬 가상환경
+.venv/
+
+# DB·AI 키 (커밋 금지)
+data/worklog.db
+data/ai_config.json
+
+# 도구 결과물
+output/*
+
+# 캐시
+__pycache__/
+*.pyc

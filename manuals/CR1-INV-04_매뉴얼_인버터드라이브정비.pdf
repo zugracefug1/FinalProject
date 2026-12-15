@@ -1,0 +1,134 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (CR1-INV-04 Mill Inverter Drive - Maintenance Manual \(Rev.C\)) /Author (Electrical Maintenance Team - EDUCATIONAL SAMPLE) /Subject (Educational fictitious material) /Producer (FinalProject sample generator) >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HYGoThic-Medium /Encoding /UniKS-UCS2-H /DescendantFonts [7 0 R] >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HYGoThic-Medium /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 1 >> /FontDescriptor 8 0 R /DW 1000 >>
+endobj
+8 0 obj
+<< /Type /FontDescriptor /FontName /HYGoThic-Medium /Flags 4 /FontBBox [-6 -145 1003 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 880 /StemV 93 >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 5926 >>
+stream
+0.80 0.12 0.12 rg 40 800 515 22 re f
+BT 1 1 1 rg /F2 10 Tf 48 807 Td (EDUCATIONAL FICTITIOUS MATERIAL - NOT FOR ACTUAL OPERATION) Tj ET
+BT 0.70 0.05 0.05 rg /F3 10 Tf 48 784 Td <AD50C721C6A90020AC00C0C10020C790B8CC00200028C2E4C81C0020C124BE44002C0020D68CC0AC002C0020C81CD488ACFC0020BB34AD000029> Tj ET
+0 0 0 RG 0.6 w 40 772 m 555 772 l S
+BT 0 0 0 rg /F2 12 Tf 48 754 Td (CR1-INV-04 Mill Inverter Drive - Maintenance Manual \(Rev.C\)) Tj ET
+0 0 0 RG 0.5 w 40 60 m 555 60 l S
+BT 0 0 0 rg /F1 8 Tf 40 46 Td (CR1-INV-04 Mill Inverter Drive - Maintenance Manual \(Rev.C\)   |   page 1 / 1) Tj ET
+BT 0 0 0 rg /F2 15 Tf 50 735 Td (#1 Stand Mill Inverter Drive \(CR1-INV-04\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 50 712 Td (Document No. EM-CR1-INV-004   Revision C   Fictitious plant: Cold Rolling Line 1) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 684 Td (1. Equipment outline) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 665 Td (- Type: 690 V IGBT voltage-source inverter, 1,800 kW, air cooled \(generic model, fictitious\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 651 Td (- Load: CR1-MTR-05 #1 stand main motor \(AC induction\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 637 Td (- Cooling: 3 cooling fans FAN#1 - FAN#3 \(DC24V, 120 mm\) on the heatsink) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 623 Td (- Protection: semiconductor fuses F1 - F3 \(160 A aR\) on the DC input side) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 595 Td (2. Fault codes \(excerpt\)) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 56.0 576 Td (Code) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 88.3 576 Td (Meaning) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 217.7 576 Td (Typical causes) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 572 m 536 572 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 562 Td (OC) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 562 Td (Over current) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 562 Td (Output short / ground fault, heatsink overheat, IGBT aging) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 558 m 536 558 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 548 Td (OH) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 548 Td (Heatsink overheat \(> 85 C\)) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 548 Td (Cooling fan stop or slow rotation, clogged filter) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 544 m 536 544 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 534 Td (FAN) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 534 Td (Fan speed alarm \(v2 wiring\)) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 534 Td (Fan bearing wear, fan supply fuse blown) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 530 m 536 530 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 520 Td (OV) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 520 Td (DC link over voltage) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 520 Td (Fast deceleration, regenerative energy) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 516 m 536 516 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 506 Td (UV) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 506 Td (DC link under voltage) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 506 Td (Supply dip, blown input fuse) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 502 m 536 502 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 492 Td (GF) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 88.3 492 Td (Ground fault) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 217.7 492 Td (Motor cable insulation damage) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 488 m 536 488 l S
+BT 0 0 0 rg /F2 11.5 Tf 50 464 Td (3. OC trip recovery procedure) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 445 Td (- 1\) Record trip time, fault code and heatsink temperature from the fault history.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 431 Td (- 2\) Do NOT reset repeatedly. Check output cables and motor insulation \(DC 1000 V megger\).) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 417 Td (- 3\) Check cooling fans: all 3 fans must rotate. A slow fan is the most common root cause.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 403 Td (- 4\) Clean the intake filter. Check semiconductor fuses F1 - F3 for blown indicator.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 389 Td (- 5\) Apply LOTO before opening the panel \(see COMMON LOTO procedure\). Wait 10 min for DC link discharge.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 375 Td (- 6\) After repair, reset and restart. Monitor heatsink temperature for 1 hour.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 361 Td (- 7\) If OC repeats 2 times or more in 2 weeks, inspect IGBT module and plan root cause analysis.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 333 Td (4. Periodic inspection criteria) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 56.0 314 Td (Item) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 163.4 314 Td (Normal) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 237.6 314 Td (Caution) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 294.2 314 Td (Abnormal) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 310 m 536 310 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 300 Td (Heatsink temperature) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 163.4 300 Td (below 60 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 237.6 300 Td (60 - 80 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 294.2 300 Td (above 80 C) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 296 m 536 296 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 286 Td (Cooling fan rotation) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 163.4 286 Td (3/3 rotating) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 237.6 286 Td (1 fan slow) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 294.2 286 Td (1 or more stopped) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 282 m 536 282 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 272 Td (DC link voltage) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 163.4 272 Td (1,050 - 1,100 V) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 237.6 272 Td (+-5 % out) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 294.2 272 Td (trip level) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 268 m 536 268 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 258 Td (Intake filter) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 163.4 258 Td (clean) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 237.6 258 Td (dusty) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 294.2 258 Td (clogged) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 254 m 536 254 l S
+BT 0 0 0 rg /F2 11.5 Tf 50 230 Td (5. Spare parts \(codes of the fictitious plant\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 211 Td (- FUSE-160A semiconductor fuse 160 A 690 V aR) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 197 Td (- FAN-120 cooling fan DC24V 120 mm \(service life about 3 years; replace all 3 fans together\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 183 Td (- IGBT-1200 IGBT module 1200 V 300 A) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 169 Td (- CAP-450V smoothing capacitor 450 V 4700 uF) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000556 00000 n 
+0000000681 00000 n 
+0000000867 00000 n 
+0000001041 00000 n 
+0000001188 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 5 0 R >>
+startxref
+7166
+%%EOF

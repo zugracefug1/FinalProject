@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_log_parts.html" import badges, details with context %}
+{% block title %}{{ eq.name }} 이력{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('equipment_list') }}">&lsaquo; 설비 목록</a></p>
+<h1 class="page-title">{{ eq.name }} <small class="muted">{{ eq.code }}</small></h1>
+<p class="muted">{{ eq.line or '-' }}{% if eq.location %} · {{ eq.location }}{% endif %}{% if eq.category %} · {{ eq.category }}{% endif %}</p>
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ stats.jobs }}</span><span class="lbl">누적 작업</span></div>
+  <div class="stat {% if stats.failures %}stat-bad{% endif %}"><span class="num">{{ stats.failures }}</span><span class="lbl">고장수리</span></div>
+  <div class="stat"><span class="num">{{ stats.minutes|minutes }}</span><span class="lbl">누적 소요</span></div>
+  <div class="stat"><span class="num small">{{ stats.last_date or '-' }}</span><span class="lbl">최근 작업일</span></div>
+</div>
+
+<section class="card">
+  <h2>도면·매뉴얼 <small class="muted">{{ manuals|length }}건</small></h2>
+  {% if manuals %}
+  <ul class="doc-list">
+    {% for m in manuals %}
+    <li>
+      {% set sz = manual_size(m.filename) %}
+      <div class="doc-info"><span class="badge d-type">{{ m.doc_type }}</span> <b>{{ m.title }}</b>{% if m.version %} <small class="muted">v{{ m.version }}</small>{% endif %}<br><small class="muted doc-file">{{ m.filename }}</small>
+        <div>{% if sz is not none %}<span class="doc-size">{{ sz|filesize }}</span>{% if sz >= BIG_FILE %} <span class="big-tag" title="블루투스 접속에서는 받는 데 시간이 오래 걸립니다">큰 파일</span>{% endif %}{% else %}<span class="warn-tag">파일 없음</span>{% endif %}</div></div>
+      <div class="doc-btns">
+        {% if sz is not none %}
+        {% if viewable(m.filename) %}<a class="btn btn-ghost" href="{{ url_for('manual_view', mid=m.id) }}" target="_blank" rel="noopener">보기</a>{% endif %}
+        <a class="btn btn-primary" href="{{ url_for('manual_download', mid=m.id) }}">다운로드</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">이 설비에 연결된 자료가 없습니다. <a href="{{ url_for('manuals') }}">자료실 전체 보기</a></p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>점검 이상·주의 이력 <small class="muted">{{ issues|length }}건</small></h2>
+  {% if issues %}
+  <ul class="insp-list">
+    {% for i in issues %}
+    <li><span class="res {{ RESULT_CLASS.get(i.result, '') }}">{{ i.result }}</span> <span class="muted">{{ i.work_date }}</span> {{ i.item }}{% if i.value %} <b>{{ i.value }}</b>{% endif %}{% if i.note %} <small>· {{ i.note }}</small>{% endif %} <a href="{{ url_for('log_detail', wid=i.worklog_id) }}">#{{ i.worklog_id }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">이상·주의 점검 기록이 없습니다.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>작업 이력{% if history|length >= 200 %} <small class="muted">(최근 200건)</small>{% endif %}</h2>
+  {% if history %}
+  <ol class="timeline">
+    {% for w in history %}
+    <li class="{% if w.work_type == '고장수리' %}tl-fail{% endif %}">
+      <div class="tl-date">{{ w.work_date }} <small class="muted">{{ w.shift }}</small></div>
+      <div class="tl-body">
+        <div class="log-top">{{ badges(w) }}<a class="log-title" href="{{ url_for('log_detail', wid=w.id) }}">{{ w.title }}</a></div>
+        <div class="log-meta">{{ w.worker }} · {{ w.duration_min|minutes }}{% if w.cause %} · 원인: {{ w.cause }}{% endif %}</div>
+        {{ details(w) }}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="muted">작업 기록이 없습니다.</p>{% endif %}
+</section>
+{% endblock %}

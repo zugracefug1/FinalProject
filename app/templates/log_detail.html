@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_log_parts.html" import badges, details with context %}
+{% block title %}일지 #{{ w.id }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('logs', date=w.work_date) }}">&lsaquo; {{ w.work_date }} 일지 목록</a></p>
+<article class="card">
+  <div class="log-top">{{ badges(w) }}<span class="muted">#{{ w.id }}</span></div>
+  <h1 class="detail-title">{{ w.title }}</h1>
+  <dl class="kv">
+    <dt>작업일</dt><dd>{{ w.work_date }} ({{ w.shift }})</dd>
+    <dt>작업자</dt><dd>{{ w.worker }}</dd>
+    <dt>설비</dt><dd><a href="{{ url_for('equipment_detail', code=w.equipment_code) }}">{{ w.equipment_name or '(미등록 설비)' }}</a> <span class="muted">{{ w.equipment_code }}{% if w.line %} · {{ w.line }}{% endif %}</span></dd>
+    <dt>소요시간</dt><dd>{{ w.duration_min|minutes }}</dd>
+    <dt>작업내용</dt><dd class="pre">{{ w.content or '(글에 없음)' }}</dd>
+    <dt>원인</dt><dd class="pre">{{ w.cause or '(글에 없음)' }}</dd>
+    <dt>조치</dt><dd class="pre">{{ w.action or '(글에 없음)' }}</dd>
+    <dt>등록시각</dt><dd class="muted">{{ w.created_at }}</dd>
+  </dl>
+</article>
+
+<section class="card">
+  <h2>사용 자재</h2>
+  {% if w.materials %}
+  <div class="table-wrap">
+  <table class="tbl tbl-stack">
+    <thead><tr><th>자재</th><th>코드</th><th class="r">수량</th></tr></thead>
+    <tbody>{% for m in w.materials %}<tr><td class="tbl-main">{{ m.name }}</td><td class="muted" data-label="코드">{{ m.material_code }}</td><td class="r" data-label="수량"><span><b>{{ m.qty|qty }}</b> {{ m.unit or '' }}</span></td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">사용 자재 없음</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>점검 항목</h2>
+  {% if w.inspections %}
+  <div class="table-wrap">
+  <table class="tbl tbl-stack">
+    <thead><tr><th>항목</th><th>결과</th><th>측정값</th><th>비고</th></tr></thead>
+    <tbody>{% for i in w.inspections %}<tr><td class="tbl-main">{{ i.item }}</td><td data-label="결과"><span class="res {{ RESULT_CLASS.get(i.result, '') }}">{{ i.result }}</span></td><td data-label="측정값">{{ i.value or '' }}</td><td data-label="비고">{{ i.note or '' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">점검 항목 없음</p>{% endif %}
+</section>
+
+{% if w.raw_memo %}
+<section class="card">
+  <h2>근무자가 쓴 원문</h2>
+  <p class="muted">AI가 이 글을 바탕으로 위 항목을 추론했습니다. 한 글에서 여러 작업이 나왔다면 같은 원문이 함께 저장됩니다.</p>
+  <div class="raw-memo">{{ w.raw_memo }}</div>
+</section>
+{% endif %}
+{% endblock %}

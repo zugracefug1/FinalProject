@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Malgun Gothic, 맑은 고딕, sans-serif">
+<rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+<rect x="8" y="8" width="944" height="624" fill="none" stroke="#222" stroke-width="2"/>
+<text x="30" y="44" font-size="20" font-weight="bold">CR1-INV-04 압연 인버터 제어결선도 (Rev.1)</text>
+<text x="30" y="66" font-size="12" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님 (가상의 냉연공장)</text>
+<text x="40" y="110" font-size="13" font-weight="bold">[전력 회로]</text>
+<text x="40" y="150" font-size="12">690V 입력 (VCB-11 → 변환 TR)</text>
+<line x1="220" y1="145" x2="300" y2="145" stroke="#1f4e79" stroke-width="3"/>
+<rect x="300" y="120" width="90" height="50" fill="#fff" stroke="#222" stroke-width="2"/><text x="312" y="150" font-size="12">컨버터</text>
+<line x1="390" y1="145" x2="430" y2="145" stroke="#1f4e79" stroke-width="3"/>
+<rect x="430" y="125" width="70" height="40" fill="#fef9e7" stroke="#c0392b" stroke-width="2"/><text x="436" y="150" font-size="11">F1~F3 160A</text><text x="420" y="185" font-size="10" fill="#c0392b">반도체 보호퓨즈(aR)</text>
+<line x1="500" y1="145" x2="540" y2="145" stroke="#1f4e79" stroke-width="3"/>
+<line x1="560" y1="125" x2="560" y2="165" stroke="#222" stroke-width="3"/><line x1="572" y1="125" x2="572" y2="165" stroke="#222" stroke-width="3"/><text x="540" y="115" font-size="10">DC링크 C (450V 4700uF×n)</text>
+<line x1="540" y1="145" x2="560" y2="145" stroke="#1f4e79" stroke-width="3"/><line x1="572" y1="145" x2="610" y2="145" stroke="#1f4e79" stroke-width="3"/>
+<rect x="610" y="120" width="100" height="50" fill="#fff" stroke="#222" stroke-width="2"/><text x="618" y="142" font-size="12">IGBT 인버터</text><text x="618" y="160" font-size="10">1200V 300A</text>
+<line x1="710" y1="145" x2="790" y2="145" stroke="#1f4e79" stroke-width="3"/>
+<circle cx="830" cy="145" r="38" fill="#eaf2f8" stroke="#222" stroke-width="2"/><text x="820" y="152" font-size="20" font-weight="bold">M</text><text x="790" y="202" font-size="11">CR1-MTR-05 주전동기</text>
+<text x="40" y="260" font-size="13" font-weight="bold">[냉각팬 회로]</text>
+<rect x="60" y="280" width="120" height="44" fill="#fff" stroke="#222" stroke-width="2"/><text x="70" y="300" font-size="12">팬 전원 DC24V</text><text x="70" y="316" font-size="10">FUSE 10A</text>
+<line x1="180" y1="302" x2="234" y2="302" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="260" cy="302" r="24" fill="#fff" stroke="#222" stroke-width="2"/><text x="242" y="307" font-size="11">FAN#1</text>
+<line x1="180" y1="302" x2="374" y2="302" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="400" cy="302" r="24" fill="#fff" stroke="#222" stroke-width="2"/><text x="382" y="307" font-size="11">FAN#2</text>
+<line x1="180" y1="302" x2="514" y2="302" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="540" cy="302" r="24" fill="#fff" stroke="#222" stroke-width="2"/><text x="522" y="307" font-size="11">FAN#3</text>
+<text x="600" y="296" font-size="11" fill="#555">팬 3대 (DC24V 120mm), 방열판 공용</text>
+<text x="40" y="480" font-size="13" font-weight="bold">[제어 신호]</text>
+<text x="60" y="505" font-size="12">운전지령·속도지령: CR1 라인 PLC → INV-04 (광통신)</text>
+<text x="60" y="525" font-size="12">고장 출력: OC / OH / OV / UV / GF → 운전실 경보, 라인 비상정지</text>
+<text x="60" y="560" font-size="12" fill="#555">비고: 냉각팬 개별 회전 감시 없음 (팬 정지 시 방열판 온도 상승 후 OH/OC 트립)</text>
+<g font-size="12">
+<rect x="630" y="548" width="314" height="76" fill="#f7f7f7" stroke="#222"/>
+<line x1="630" y1="574" x2="944" y2="574" stroke="#222"/>
+<line x1="630" y1="599" x2="944" y2="599" stroke="#222"/>
+<text x="638" y="566" font-weight="bold">CR1-INV-04 압연 인버터 제어결선도</text>
+<text x="638" y="591">도면번호 EL-CR1-104   개정 1</text>
+<text x="638" y="616" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님</text>
+</g>
+</svg>

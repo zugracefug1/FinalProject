@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Malgun Gothic, 맑은 고딕, sans-serif">
+<rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+<rect x="8" y="8" width="944" height="624" fill="none" stroke="#222" stroke-width="2"/>
+<text x="30" y="44" font-size="20" font-weight="bold">CR2-PLC-03 라인 제어반 배치도 (Rev.1)</text>
+<text x="30" y="66" font-size="12" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님 (가상의 냉연공장)</text>
+<text x="40" y="100" font-size="13" font-weight="bold">[반내 배치도] 라인 제어반 CP-21 (W1200 × H2100)</text>
+<rect x="60" y="115" width="560" height="420" fill="#fdfefe" stroke="#222" stroke-width="2"/>
+<rect x="80" y="130" width="520" height="34" fill="#eef" stroke="#555"/><text x="90" y="152" font-size="12">반 상부: 환기팬 2대 + 필터, 반내 조명, 온도계</text>
+<rect x="80" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="84" y="245" font-size="11">PS 전원</text><text x="94" y="285" font-size="9" fill="#555">S0</text>
+<rect x="132" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="136" y="245" font-size="11">CPU</text><text x="146" y="285" font-size="9" fill="#555">S1</text>
+<rect x="184" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="188" y="245" font-size="11">DI#1</text><text x="198" y="285" font-size="9" fill="#555">S2</text>
+<rect x="236" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="240" y="245" font-size="11">DI#2</text><text x="250" y="285" font-size="9" fill="#555">S3</text>
+<rect x="288" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="292" y="245" font-size="11">DI#3</text><text x="302" y="285" font-size="9" fill="#555">S4</text>
+<rect x="340" y="185" width="48" height="110" fill="#fdebd0" stroke="#222"/><text x="344" y="245" font-size="11">DI#4</text><text x="354" y="285" font-size="9" fill="#555">S5</text>
+<rect x="392" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="396" y="245" font-size="11">DO#1</text><text x="406" y="285" font-size="9" fill="#555">S6</text>
+<rect x="444" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="448" y="245" font-size="11">DO#2</text><text x="458" y="285" font-size="9" fill="#555">S7</text>
+<rect x="496" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="500" y="245" font-size="11">AI#1</text><text x="510" y="285" font-size="9" fill="#555">S8</text>
+<rect x="548" y="185" width="48" height="110" fill="#fff" stroke="#222"/><text x="552" y="245" font-size="11">통신</text><text x="562" y="285" font-size="9" fill="#555">S9</text>
+<text x="80" y="315" font-size="11" fill="#555">PLC 랙 (DI 카드: DI 32점 DC24V, 재고코드 IO-DI32). 슬롯4(DI#4) = 출측 장력·센서 입력</text>
+<rect x="80" y="330" width="160" height="60" fill="#fff" stroke="#222"/><text x="90" y="355" font-size="12">DC24V 전원장치 ×2</text><text x="90" y="373" font-size="10">이중화, FUSE 10A</text>
+<rect x="260" y="330" width="340" height="60" fill="#fff" stroke="#222"/><text x="270" y="355" font-size="12">보조릴레이 RY-01~RY-40 (DC24V 4c)</text>
+<rect x="80" y="405" width="520" height="40" fill="#f4f6f6" stroke="#222"/><text x="90" y="430" font-size="12">단자대 TB-1 ~ TB-6 (현장 신호 입출력)</text>
+<rect x="80" y="460" width="250" height="60" fill="#fff" stroke="#222"/><text x="90" y="485" font-size="12">UPS 전원 입력 (CR2-UPS-02)</text><text x="90" y="505" font-size="10">AC220V 단상, MCCB 20A</text>
+<rect x="350" y="460" width="250" height="60" fill="#fff" stroke="#222"/><text x="360" y="485" font-size="12">접지 바 (E-4 계통)</text><text x="360" y="505" font-size="10">실드선 일점 접지</text>
+<text x="650" y="140" font-size="12" font-weight="bold">점검 기준 (가상)</text>
+<text x="650" y="165" font-size="12">• DC24V 전원: 23.5 ~ 24.5 V</text>
+<text x="650" y="187" font-size="12">• 반내 온도: 40℃ 이하</text>
+<text x="650" y="209" font-size="12">• 필터: 월 1회 청소</text>
+<text x="650" y="231" font-size="12">• 카드 교체 시 전원 차단 필수</text>
+<text x="650" y="253" font-size="12">• 교체 후 I/O 신호 확인 기록</text>
+<g font-size="12">
+<rect x="630" y="548" width="314" height="76" fill="#f7f7f7" stroke="#222"/>
+<line x1="630" y1="574" x2="944" y2="574" stroke="#222"/>
+<line x1="630" y1="599" x2="944" y2="599" stroke="#222"/>
+<text x="638" y="566" font-weight="bold">CR2-PLC-03 라인 제어반 배치도</text>
+<text x="638" y="591">도면번호 EL-CR2-103   개정 1</text>
+<text x="638" y="616" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님</text>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}휴대폰 접속 안내{% endblock %}
+{% block content %}
+<h1 class="page-title">휴대폰 접속 안내 (블루투스 전용)</h1>
+
+<section class="card">
+  <h2>현재 접속 범위</h2>
+  {% if bind.mode == 'bluetooth' %}
+  <p><span class="badge s-done">블루투스 공개 중</span> 아래 주소는 블루투스로 연결된 휴대폰에서만 열립니다.</p>
+  <ul class="conn-urls">{% for u in bind.urls %}<li><code>{{ u }}</code></li>{% endfor %}</ul>
+  {% else %}
+  <p><span class="badge s-hold">PC 전용</span> 지금은 이 PC에서만 열립니다. 휴대폰에서 쓰려면 PC에서 <b>실행_블루투스.bat</b>으로 다시 시작해 주십시오.</p>
+  {% endif %}
+  <p class="muted">회사 규칙에 따라 유선·무선 LAN으로는 열지 않습니다. 블루투스 어댑터가 없거나 연결 전이면 서버가 시작되지 않습니다.</p>
+</section>
+
+<section class="card">
+  <h2>처음 한 번 — 연결 준비</h2>
+  <ol class="steps">
+    <li><b>PC</b>: 블루투스를 켜고 휴대폰과 <b>페어링</b>합니다. (설정 → 블루투스 및 장치 → 장치 추가)</li>
+    <li><b>휴대폰(안드로이드)</b>: 설정 → 연결 → 모바일 핫스팟 및 테더링 → <b>블루투스 테더링</b> 켜기</li>
+    <li><b>PC</b>: 작업 표시줄 블루투스 아이콘 → <b>개인 영역 네트워크 참가</b> → 휴대폰 선택 → <b>연결 방법: 액세스 지점</b></li>
+    <li><b>PC</b>: <b>실행_블루투스.bat</b> 실행 → 창에 표시된 <code>http://192.168.44.x:5000</code> 주소 확인. 처음 실행할 때 Windows 방화벽 허용 창이 뜨면 허용합니다(관리자 권한·IT 승인 필요).</li>
+    <li><b>휴대폰</b>: 브라우저(크롬)에서 그 주소 입력 → 메뉴 → <b>홈 화면에 추가</b> (다음부터 앱처럼 실행)</li>
+  </ol>
+  <p class="note">아이폰은 PC가 만든 블루투스 네트워크에 참가하는 기능이 제한적입니다. 현장 단말은 안드로이드 기준으로 시범 운영을 권장합니다(계획서 Phase 4 참고).</p>
+</section>
+
+<section class="card">
+  <h2>블루투스에서 쓰기 좋게 만든 점</h2>
+  <ul>
+    <li>외부 인터넷 자원(CDN·폰트)을 쓰지 않아 화면이 가볍습니다.</li>
+    <li>자료실에 파일 크기를 표시합니다. 블루투스는 실효 속도가 낮으니(약 1Mbps 안팎) 큰 도면은 필요한 것만 받아 주십시오.</li>
+    <li>작업자 이름은 휴대폰에 기억되어 다음부터 자동 입력됩니다.</li>
+  </ul>
+</section>
+{% endblock %}

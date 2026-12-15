@@ -1,0 +1,26 @@
+{# 일지 카드 공통 조각: 자재·점검 내역 #}
+{% macro badges(w) -%}
+<span class="badge {{ TYPE_CLASS.get(w.work_type, 't-etc') }}">{{ w.work_type }}</span>
+<span class="badge {{ STATUS_CLASS.get(w.status, '') }}">{{ w.status }}</span>
+{%- endmacro %}
+
+{% macro details(w) -%}
+{% if w.materials %}
+<div class="sub">
+  <span class="sub-lbl">자재</span>
+  <ul class="pill-list">
+    {% for m in w.materials %}<li>{{ m.name }} <b>{{ m.qty|qty }}{{ m.unit or '' }}</b></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% if w.inspections %}
+<div class="sub">
+  <span class="sub-lbl">점검</span>
+  <ul class="insp-list">
+    {% for i in w.inspections %}
+    <li><span class="res {{ RESULT_CLASS.get(i.result, '') }}">{{ i.result }}</span> {{ i.item }}{% if i.value %} <b>{{ i.value }}</b>{% endif %}{% if i.note %} <small>· {{ i.note }}</small>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{%- endmacro %}

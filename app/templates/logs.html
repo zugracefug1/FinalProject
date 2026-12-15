@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_log_parts.html" import badges, details with context %}
+{% block title %}{{ day }} 일지{% endblock %}
+{% block content %}
+<div class="day-nav">
+  <a class="btn btn-ghost" href="{{ url_for('logs', date=prev_day) }}" aria-label="이전 날">&lsaquo; 이전</a>
+  <form method="get" class="day-pick">
+    <input type="date" name="date" value="{{ day }}" onchange="this.form.submit()" aria-label="날짜 선택">
+    <span class="wd">({{ weekday }})</span>
+  </form>
+  <a class="btn btn-ghost" href="{{ url_for('logs', date=next_day) }}" aria-label="다음 날">다음 &rsaquo;</a>
+</div>
+{% if day != today %}<p class="center"><a href="{{ url_for('logs') }}">오늘로 이동</a></p>{% endif %}
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ summary.count }}</span><span class="lbl">작업 건수</span></div>
+  <div class="stat"><span class="num">{{ summary.equipment }}</span><span class="lbl">설비 수</span></div>
+  <div class="stat"><span class="num">{{ summary.minutes|minutes }}</span><span class="lbl">총 소요시간</span></div>
+  <div class="stat {% if summary.bad %}stat-bad{% elif summary.warn %}stat-warn{% endif %}">
+    <span class="num">{{ summary.bad }} / {{ summary.warn }}</span><span class="lbl">점검 이상 / 주의</span>
+  </div>
+</div>
+
+{% if logs %}
+<div class="card ai-summary">
+  <div class="card-head">
+    <h2>AI 일일 요약</h2>
+    <button type="button" class="btn btn-accent" id="ai-sum-btn" data-date="{{ day }}">AI 일일 요약</button>
+  </div>
+  {% if not ai_ready %}<p class="note">AI 키가 설정되어 있지 않습니다. <a href="{{ url_for('settings') }}">AI 설정에서 키를 입력해 주세요</a>.</p>{% endif %}
+  <div id="ai-sum-out" class="md" hidden></div>
+</div>
+{% endif %}
+
+{% for gr in groups %}
+<section class="card eq-group">
+  <div class="eq-head">
+    <div>
+      <a class="eq-name" href="{{ url_for('equipment_detail', code=gr.code) }}">{{ gr.name }}</a>
+      <span class="muted">{{ gr.code }}{% if gr.line %} · {{ gr.line }}{% endif %}</span>
+    </div>
+    <span class="muted">{{ gr.logs|length }}건 · {{ gr.minutes|minutes }}</span>
+  </div>
+  {% for w in gr.logs %}
+  <article class="log" id="log-{{ w.id }}">
+    <div class="log-top">
+      {{ badges(w) }}
+      <a class="log-title" href="{{ url_for('log_detail', wid=w.id) }}">{{ w.title }}</a>
+    </div>
+    <div class="log-meta">{{ w.shift }} · {{ w.worker }} · {{ w.duration_min|minutes }} · #{{ w.id }}</div>
+    {% if w.content %}<p class="log-text">{{ w.content }}</p>{% endif %}
+    {% if w.cause or w.action %}
+    <dl class="ca">
+      {% if w.cause %}<dt>원인</dt><dd>{{ w.cause }}</dd>{% endif %}
+      {% if w.action %}<dt>조치</dt><dd>{{ w.action }}</dd>{% endif %}
+    </dl>
+    {% endif %}
+    {{ details(w) }}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="card empty">
+  <p>{{ day }} 에 등록된 작업일지가 없습니다.</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">일지 쓰기</a>
+</div>
+{% endfor %}
+
+{% if usage %}
+<section class="card">
+  <h2>자재 사용 합계</h2>
+  {% if applied %}<p class="muted">이 날짜 자재는 {{ applied }} 에 재고 반영되었습니다. (현재고 = 반영 후 재고)</p>
+  {% else %}<p class="muted">재고 미반영 상태입니다. 예상재고 = 현재고 − 사용량.</p>{% endif %}
+  <div class="table-wrap">
+  <table class="tbl tbl-stack">
+    <thead><tr><th>자재</th><th class="r">사용</th><th class="r">건수</th><th class="r">현재고</th><th class="r">예상재고</th><th class="r">안전재고</th></tr></thead>
+    <tbody>
+    {% for u in usage %}
+      <tr class="{% if u.low %}low{% endif %}">
+        <td class="tbl-main">{{ u.name }}{% if u.spec %} <small class="muted">{{ u.spec }}</small>{% endif %}<br><small class="muted">{{ u.code }}</small></td>
+        <td class="r" data-label="사용"><span><b>{{ u.used|qty }}</b> {{ u.unit or '' }}</span></td>
+        <td class="r" data-label="건수">{{ u.jobs }}</td>
+        <td class="r" data-label="현재고">{{ u.stock|qty }}</td>
+        <td class="r" data-label="예상재고"><span>{{ u.expected|qty }}{% if u.low %} <span class="warn-tag">부족</span>{% endif %}</span></td>
+        <td class="r" data-label="안전재고">{{ u.safety_stock|qty }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script>WL.initSummary("{{ url_for('api_ai_summary') }}", "{{ url_for('settings') }}");</script>{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}일지쓰기{% endblock %}
+
+{% macro mat_row(m={}) %}
+<div class="row-item mat-row">
+  <select name="mat_code" class="mat-code" aria-label="자재">
+    <option value="">자재 선택</option>
+    {% for x in materials %}
+    <option value="{{ x.code }}" data-unit="{{ x.unit or '' }}" {% if m.material_code == x.code %}selected{% endif %}>{{ x.name }}{% if x.spec %} ({{ x.spec }}){% endif %} · {{ x.code }}</option>
+    {% endfor %}
+  </select>
+  <div class="qty-wrap">
+    <input name="mat_qty" class="mat-qty" inputmode="decimal" placeholder="수량" value="{{ m.qty if m.qty is not none else '' }}" aria-label="수량">
+    <span class="unit">{% for x in materials if x.code == m.material_code %}{{ x.unit }}{% endfor %}</span>
+  </div>
+  <button type="button" class="btn-del" data-del aria-label="행 삭제">삭제</button>
+</div>
+{% endmacro %}
+
+{% macro insp_row(i={}) %}
+<div class="row-item insp-row">
+  <input name="insp_item" placeholder="점검 항목 (예: 베어링 온도)" value="{{ i.item or '' }}" aria-label="점검 항목">
+  <select name="insp_result" class="insp-result" aria-label="결과">
+    {% for r in results %}<option value="{{ r }}" {% if (i.result or '정상') == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+  </select>
+  <input name="insp_value" placeholder="측정값 (예: 68℃)" value="{{ i.value or '' }}" aria-label="측정값">
+  <input name="insp_note" placeholder="비고" value="{{ i.note or '' }}" aria-label="비고">
+  <button type="button" class="btn-del" data-del aria-label="행 삭제">삭제</button>
+</div>
+{% endmacro %}
+
+{% block content %}
+<h1 class="page-title">작업일지 쓰기</h1>
+
+<details class="card ai-box" id="ai-box">
+  <summary>🤖 AI로 메모 정리 <small>메모만 적으면 아래 양식을 채워 드립니다</small></summary>
+  <div class="ai-body">
+    {% if not ai_ready %}
+    <p class="note">AI 키가 설정되어 있지 않습니다. <a href="{{ url_for('settings') }}">AI 설정에서 키를 입력해 주세요</a>.</p>
+    {% endif %}
+    <textarea id="ai-memo" rows="4" maxlength="{{ memo_max }}" placeholder="예) 2열연 권취기 핀치롤 베어링 소음, 그리스 보충하고 베어링 1개 교체. 온도 72도 주의. 90분 걸림"></textarea>
+    <div class="ai-actions">
+      <button type="button" class="btn btn-accent" id="ai-parse-btn">AI 정리</button>
+      <span class="hint">결과는 제안입니다. 확인 후 [저장]을 눌러야 기록됩니다. Google 사용 시 메모가 외부로 전송되니 시험은 가상 데이터로만 해 주십시오.</span>
+    </div>
+    <div id="ai-msg" class="ai-msg" hidden></div>
+  </div>
+</details>
+
+{% if not has_equipment %}
+<div class="flash flash-warn">등록된 설비가 없습니다. data/seed/equipment.csv 기준정보를 먼저 준비해 주십시오.</div>
+{% endif %}
+
+{% if errors %}
+<div class="errors" role="alert">
+  <strong>저장하지 못했습니다. 아래 내용을 확인해 주세요.</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" id="wl-form" class="wl-form" novalidate>
+  <section class="card">
+    <h2>기본 정보</h2>
+    <div class="grid2">
+      <label>작업일 <span class="req">*</span>
+        <input type="date" name="work_date" value="{{ form.work_date or today }}" required>
+      </label>
+      <label>작업자 <span class="req">*</span>
+        <input name="worker" id="worker" value="{{ form.worker or '' }}" placeholder="이름" autocomplete="name" required>
+      </label>
+    </div>
+    <div class="field">
+      <span class="lbl">근무조 <span class="req">*</span></span>
+      <div class="chips">
+        {% for s in shifts %}
+        <label class="chip"><input type="radio" name="shift" value="{{ s }}" {% if form.shift == s %}checked{% endif %}><span>{{ s }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+    <label>설비 <span class="req">*</span>
+      <select name="equipment_code" id="equipment_code" required>
+        <option value="">설비를 선택하세요</option>
+        {% for line, eqs in eq_groups %}
+        <optgroup label="{{ line }}">
+          {% for e in eqs %}
+          <option value="{{ e.code }}" {% if form.equipment_code == e.code %}selected{% endif %}>{{ e.name }} ({{ e.code }})</option>
+          {% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="field">
+      <span class="lbl">작업유형 <span class="req">*</span></span>
+      <div class="chips">
+        {% for t in work_types %}
+        <label class="chip {{ TYPE_CLASS[t] }}"><input type="radio" name="work_type" value="{{ t }}" {% if form.work_type == t %}checked{% endif %}><span>{{ t }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>작업 내용</h2>
+    <label>작업명 <span class="req">*</span>
+      <input name="title" value="{{ form.title or '' }}" maxlength="100" placeholder="예) 핀치롤 베어링 교체">
+    </label>
+    <label>작업내용
+      <textarea name="content" rows="3" placeholder="무엇을 했는지">{{ form.content or '' }}</textarea>
+    </label>
+    <div class="grid2">
+      <label>원인
+        <textarea name="cause" rows="2" placeholder="고장·이상 원인">{{ form.cause or '' }}</textarea>
+      </label>
+      <label>조치
+        <textarea name="action" rows="2" placeholder="조치 내용">{{ form.action or '' }}</textarea>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>소요시간(분)
+        <input type="number" name="duration_min" id="duration_min" min="0" step="1" inputmode="numeric" value="{{ form.duration_min if form.duration_min not in (none, '') else '' }}" placeholder="0">
+        <span class="quick">
+          {% for q in [30, 60, 90, 120] %}<button type="button" class="btn-mini" data-min="{{ q }}">{{ q }}</button>{% endfor %}
+        </span>
+      </label>
+      <div class="field">
+        <span class="lbl">상태</span>
+        <div class="chips">
+          {% for s in statuses %}
+          <label class="chip"><input type="radio" name="status" value="{{ s }}" {% if (form.status or '완료') == s %}checked{% endif %}><span>{{ s }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>사용 자재</h2><button type="button" class="btn btn-ghost" data-add="mat">+ 자재 추가</button></div>
+    <div id="mat-rows" class="rows">
+      {% for m in form.materials %}{{ mat_row(m) }}{% endfor %}
+    </div>
+    <p class="empty-hint" data-empty-for="mat-rows">사용한 자재가 없으면 비워 두세요.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>점검 항목</h2><button type="button" class="btn btn-ghost" data-add="insp">+ 점검 추가</button></div>
+    <div id="insp-rows" class="rows">
+      {% for i in form.inspections %}{{ insp_row(i) }}{% endfor %}
+    </div>
+    <p class="empty-hint" data-empty-for="insp-rows">점검한 항목이 있으면 추가해 주세요.</p>
+  </section>
+
+  <div class="submit-bar">
+    <button type="submit" class="btn btn-primary btn-block" id="save-btn">저장</button>
+  </div>
+</form>
+
+<template id="tpl-mat">{{ mat_row() }}</template>
+<template id="tpl-insp">{{ insp_row() }}</template>
+{% endblock %}
+
+{% block scripts %}<script>WL.initForm({parseUrl: "{{ url_for('api_ai_parse') }}", settingsUrl: "{{ url_for('settings') }}"});</script>{% endblock %}

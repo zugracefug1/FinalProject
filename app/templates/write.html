@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}일지쓰기{% endblock %}
+
+{% block content %}
+<h1 class="page-title">오늘 한 일 적기</h1>
+
+<section class="card">
+  <div class="grid3">
+    <label>작업일
+      <input type="date" id="w-date" value="{{ today }}">
+    </label>
+    <label>작업자
+      <input id="w-worker" placeholder="이름" autocomplete="name">
+    </label>
+    <label>근무조
+      <select id="w-shift">
+        {% for s in shifts %}<option value="{{ s }}" {% if s == shift %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <label class="free-label" for="w-text">형식 없이 편하게 적어 주세요. 여러 작업을 한꺼번에 적어도 됩니다.</label>
+  <p class="voice-hint">🎤 휴대폰 키보드의 마이크 버튼으로 말로 입력해도 됩니다.</p>
+  <textarea id="w-text" class="free-text" rows="9" maxlength="{{ memo_max }}"
+    placeholder="예)&#10;아침에 1냉연 압연 인버터 OC 트립 나서 냉각팬 갈고 리셋함. 1시간 걸림.&#10;오후엔 MCC반 열화상 점검, 3번 피더 접속부 78도 나와서 좀 높음. 다음 주 정전 때 재체결 예정.&#10;조명분전반 램프 2개는 확인만 하고 자재 없어서 보류."></textarea>
+  <div class="free-foot">
+    <span class="muted" id="w-count">0 / {{ memo_max }}</span>
+    <button type="button" class="btn btn-accent" id="w-run" {% if not ai_ready %}disabled{% endif %}>🤖 AI로 정리하기</button>
+  </div>
+
+  {% if not ai_ready %}
+  <p class="note">AI 키가 아직 없습니다. <a href="{{ url_for('settings') }}">AI 설정</a>에서 Google API 키를 입력하면 정리 버튼이 켜집니다.
+    AI 없이 쓰려면 <a href="{{ url_for('form_entry') }}">양식으로 직접 입력</a>을 이용해 주십시오.</p>
+  {% else %}
+  <p class="hint">글에 없는 내용은 지어내지 않고 <b>빈칸(글에 없음)</b>으로 둡니다. 결과를 확인·수정한 뒤 [모두 저장]을 눌러야 기록됩니다.
+    시험 단계에서는 Google 서버로 글이 전송되니 가상 데이터로만 써 주십시오.</p>
+  {% endif %}
+  <div id="w-msg" class="ai-msg" hidden></div>
+</section>
+
+<div id="w-jobs"></div>
+
+<div class="submit-bar" id="w-savebar" hidden>
+  <button type="button" class="btn btn-primary btn-block" id="w-save">모두 저장</button>
+</div>
+
+<p class="center muted small-link"><a href="{{ url_for('form_entry') }}">양식으로 직접 입력하기</a></p>
+<a class="connect-link" href="{{ url_for('connect_info') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a1 1 0 011 1v18a1 1 0 01-1 1H8a1 1 0 01-1-1V3a1 1 0 011-1zM11 18h2"/></svg>휴대폰 접속 안내 (블루투스)</a>
+
+<script id="w-ref" type="application/json">{{ {
+  "equipment": eq_groups,
+  "materials": materials,
+  "work_types": work_types,
+  "statuses": statuses,
+  "results": results,
+  "unknown_eq": unknown_eq,
+  "extract_url": url_for('api_ai_extract'),
+  "save_url": url_for('api_worklogs_save'),
+  "settings_url": url_for('settings'),
+} | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='write.js') }}"></script>{% endblock %}

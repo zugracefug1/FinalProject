@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Malgun Gothic, 맑은 고딕, sans-serif">
+<rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+<rect x="8" y="8" width="944" height="624" fill="none" stroke="#222" stroke-width="2"/>
+<text x="30" y="44" font-size="20" font-weight="bold">CR1-MCC-03 보조기기 MCC반 배치도 (Rev.A)</text>
+<text x="30" y="66" font-size="12" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님 (가상의 냉연공장)</text>
+<text x="40" y="100" font-size="13" font-weight="bold">[정면 배치도] MCC-11 (440V, 5열)</text>
+<rect x="50" y="115" width="160" height="380" fill="#fdfefe" stroke="#222" stroke-width="2"/><text x="105" y="135" font-size="12" font-weight="bold">1열</text>
+<rect x="58" y="145" width="144" height="105" fill="#fff" stroke="#555"/><text x="64" y="165" font-size="11">인입 ACB 1600A</text>
+<rect x="58" y="258" width="144" height="105" fill="#fff" stroke="#555"/><text x="64" y="278" font-size="11">계기·전압계</text>
+<rect x="58" y="371" width="144" height="105" fill="#fff" stroke="#555"/><text x="64" y="391" font-size="11">SPD 서지보호기</text>
+<rect x="220" y="115" width="160" height="380" fill="#fdfefe" stroke="#222" stroke-width="2"/><text x="275" y="135" font-size="12" font-weight="bold">2열</text>
+<rect x="228" y="145" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="234" y="165" font-size="11">#1 배기팬 22kW</text>
+<text x="234" y="183" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="234" y="197" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="228" y="230" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="234" y="250" font-size="11">#2 배기팬 22kW</text>
+<text x="234" y="268" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="234" y="282" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="228" y="315" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="234" y="335" font-size="11">#3 배기팬 22kW</text>
+<text x="234" y="353" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="234" y="367" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="228" y="400" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="234" y="420" font-size="11">#4 배기팬 22kW</text>
+<text x="234" y="438" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="234" y="452" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="390" y="115" width="160" height="380" fill="#fdfefe" stroke="#222" stroke-width="2"/><text x="445" y="135" font-size="12" font-weight="bold">3열</text>
+<rect x="398" y="145" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="404" y="165" font-size="11">#5 배기팬 22kW</text>
+<text x="404" y="183" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="404" y="197" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="398" y="230" width="144" height="77" fill="#fef9e7" stroke="#555"/><text x="404" y="250" font-size="11">#6 배기팬 22kW</text>
+<text x="404" y="268" font-size="10" fill="#555">MCCB 50AF/40AT</text><text x="404" y="282" font-size="10" fill="#555">MC 40A + THR 28~40A</text>
+<rect x="398" y="315" width="144" height="77" fill="#fff" stroke="#555"/><text x="404" y="335" font-size="11">냉각수 순환 15kW</text>
+<rect x="398" y="400" width="144" height="77" fill="#fff" stroke="#555"/><text x="404" y="420" font-size="11">예비</text>
+<rect x="560" y="115" width="160" height="380" fill="#fdfefe" stroke="#222" stroke-width="2"/><text x="615" y="135" font-size="12" font-weight="bold">4열</text>
+<rect x="568" y="145" width="144" height="77" fill="#fff" stroke="#555"/><text x="574" y="165" font-size="11">주전동기 스페이스히터</text>
+<rect x="568" y="230" width="144" height="77" fill="#fff" stroke="#555"/><text x="574" y="250" font-size="11">인버터반 팬 전원</text>
+<rect x="568" y="315" width="144" height="77" fill="#fff" stroke="#555"/><text x="574" y="335" font-size="11">조명 변압기 30kVA</text>
+<rect x="568" y="400" width="144" height="77" fill="#fff" stroke="#555"/><text x="574" y="420" font-size="11">제어전원 TR</text>
+<rect x="730" y="115" width="160" height="380" fill="#fdfefe" stroke="#222" stroke-width="2"/><text x="785" y="135" font-size="12" font-weight="bold">5열</text>
+<rect x="738" y="145" width="144" height="77" fill="#fff" stroke="#555"/><text x="744" y="165" font-size="11">콘센트 분기</text>
+<rect x="738" y="230" width="144" height="77" fill="#fff" stroke="#555"/><text x="744" y="250" font-size="11">용접기 분기</text>
+<rect x="738" y="315" width="144" height="77" fill="#fff" stroke="#555"/><text x="744" y="335" font-size="11">예비</text>
+<rect x="738" y="400" width="144" height="77" fill="#fff" stroke="#555"/><text x="744" y="420" font-size="11">예비</text>
+<text x="40" y="525" font-size="12" fill="#555">버킷 표준 부품: 배선용차단기 MCCB-3P50, 전자접촉기 MC-40A, 열동계전기 THR-40A, 압착단자 R38-10.</text>
+<text x="40" y="545" font-size="12" fill="#555">배기팬 기동반(노랑)은 기동 빈도가 높아 접점 마모 점검 대상 — 절차서 CR1-MCC-03_절차서_전자접촉기교체.md 참조.</text>
+<g font-size="12">
+<rect x="630" y="548" width="314" height="76" fill="#f7f7f7" stroke="#222"/>
+<line x1="630" y1="574" x2="944" y2="574" stroke="#222"/>
+<line x1="630" y1="599" x2="944" y2="599" stroke="#222"/>
+<text x="638" y="566" font-weight="bold">CR1-MCC-03 보조기기 MCC반 배치도</text>
+<text x="638" y="591">도면번호 EL-CR1-103   개정 A</text>
+<text x="638" y="616" fill="#c0392b" font-weight="bold">교육용 가상 자료 — 실제 설비 도면 아님</text>
+</g>
+</svg>

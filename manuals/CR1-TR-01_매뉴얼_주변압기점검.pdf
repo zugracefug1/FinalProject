@@ -1,0 +1,112 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (CR1-TR-01 Main Transformer - Inspection Manual \(Rev.2\)) /Author (Electrical Maintenance Team - EDUCATIONAL SAMPLE) /Subject (Educational fictitious material) /Producer (FinalProject sample generator) >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HYGoThic-Medium /Encoding /UniKS-UCS2-H /DescendantFonts [7 0 R] >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HYGoThic-Medium /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 1 >> /FontDescriptor 8 0 R /DW 1000 >>
+endobj
+8 0 obj
+<< /Type /FontDescriptor /FontName /HYGoThic-Medium /Flags 4 /FontBBox [-6 -145 1003 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 880 /StemV 93 >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4254 >>
+stream
+0.80 0.12 0.12 rg 40 800 515 22 re f
+BT 1 1 1 rg /F2 10 Tf 48 807 Td (EDUCATIONAL FICTITIOUS MATERIAL - NOT FOR ACTUAL OPERATION) Tj ET
+BT 0.70 0.05 0.05 rg /F3 10 Tf 48 784 Td <AD50C721C6A90020AC00C0C10020C790B8CC00200028C2E4C81C0020C124BE44002C0020D68CC0AC002C0020C81CD488ACFC0020BB34AD000029> Tj ET
+0 0 0 RG 0.6 w 40 772 m 555 772 l S
+BT 0 0 0 rg /F2 12 Tf 48 754 Td (CR1-TR-01 Main Transformer - Inspection Manual \(Rev.2\)) Tj ET
+0 0 0 RG 0.5 w 40 60 m 555 60 l S
+BT 0 0 0 rg /F1 8 Tf 40 46 Td (CR1-TR-01 Main Transformer - Inspection Manual \(Rev.2\)   |   page 1 / 1) Tj ET
+BT 0 0 0 rg /F2 15 Tf 50 735 Td (CR1 Main Transformer \(CR1-TR-01\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 50 712 Td (Document No. EM-CR1-TR-001   Revision 2   Fictitious plant: Cold Rolling Line 1) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 684 Td (1. Ratings \(fictitious\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 665 Td (- 22.9 kV / 6.6 kV, 10 MVA, ONAN, oil immersed, Dyn11) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 651 Td (- Accessories: oil temperature gauge, winding temperature indicator, gas relay, silica gel breather) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 623 Td (2. Daily / weekly patrol items) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 56.0 604 Td (Item) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 160.3 604 Td (Normal) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 267.0 604 Td (Caution) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 334.8 604 Td (Abnormal) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 600 m 536 600 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 590 Td (Oil temperature) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 590 Td (below 75 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 590 Td (75 - 85 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 590 Td (above 85 C \(trip 95 C\)) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 586 m 536 586 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 576 Td (Winding temperature) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 576 Td (below 85 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 576 Td (85 - 100 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 576 Td (above 100 C) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 572 m 536 572 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 562 Td (Oil level) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 562 Td (between MIN and MAX) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 562 Td (near MIN) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 562 Td (below MIN) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 558 m 536 558 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 548 Td (Bushing terminal \(IR\)) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 548 Td (below 60 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 548 Td (60 - 75 C) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 548 Td (above 75 C) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 544 m 536 544 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 534 Td (Silica gel color) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 534 Td (blue / orange) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 534 Td (1/2 changed) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 534 Td (2/3 changed) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 530 m 536 530 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 520 Td (Noise) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 160.3 520 Td (steady hum) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 267.0 520 Td (slight change) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 334.8 520 Td (abnormal noise) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 516 m 536 516 l S
+BT 0 0 0 rg /F2 11.5 Tf 50 492 Td (3. Annual tests \(during shutdown\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 473 Td (- Insulation resistance HV-LV/G and LV-HV/G with DC 5000 V megger: 1,000 MOhm or more.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 459 Td (- Insulating oil: breakdown voltage 30 kV or more, acid value 0.2 mgKOH/g or less.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 445 Td (- Gas relay function test, temperature alarm contacts test.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 417 Td (4. Oil top-up) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 398 Td (- 1\) Confirm oil type: mineral insulating oil class 1 No.2 \(material code OIL-INS\).) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 384 Td (- 2\) Use a clean, dry container. Never top-up in rain or high humidity.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 370 Td (- 3\) Top-up through the conservator valve up to the level for present oil temperature.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 356 Td (- 4\) Record quantity \(L\) in the work log.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 328 Td (5. Related documents) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 309 Td (- CR1-TR-01 single line diagram \(SVG\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 295 Td (- COMMON insulation resistance procedure, COMMON infrared thermography criteria) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000551 00000 n 
+0000000676 00000 n 
+0000000862 00000 n 
+0000001036 00000 n 
+0000001183 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 5 0 R >>
+startxref
+5489
+%%EOF

@@ -1,0 +1,25 @@
+﻿code,name,spec,unit,stock,safety_stock
+FUSE-10A,퓨즈(제어회로),10A 250V 원통형,EA,30,10
+FUSE-32A,퓨즈(정류기 분기),32A 500V gG 원통형,EA,30,10
+FUSE-160A,반도체 보호퓨즈,160A 690V aR 인버터용,EA,4,3
+MCCB-3P50,배선용차단기(MCCB),3P 50AF/40AT,EA,5,2
+MC-40A,전자접촉기,AC3 40A 코일 AC220V,EA,5,4
+THR-40A,열동계전기,28~40A 조정형,EA,5,2
+RLY-24V,보조릴레이,DC24V 4c 소켓형,EA,25,8
+IGBT-1200,IGBT 모듈,1200V 300A 2in1,EA,3,2
+FAN-120,인버터 냉각팬,DC24V 120mm 볼베어링형,EA,4,3
+CAP-450V,평활콘덴서,450V 4700uF 전해형,EA,6,2
+SPD-3P,서지보호기(SPD),3P+N Class II 20kA,EA,3,1
+BRUSH-CB,카본브러시,25x32x64 전기흑연질,EA,20,8
+BRG-6312,전동기 베어링,6312 C3 절연형,EA,4,2
+LUG-38,압착단자,R38-10 동관단자,EA,60,20
+TAPE-INS,절연테이프,19mm x 10m PVC,EA,40,10
+TUBE-HS,수축튜브,Φ20 1m 600V,EA,30,10
+CBL-CV16,CV 케이블,0.6/1kV CV 4C 16㎟,M,120,40
+TERM-KIT,케이블 단말처리 키트,6.6kV CV 150㎟ 옥내용,SET,2,1
+LED-40W,LED 램프,직관형 40W형 T8,EA,30,10
+LED-100W,LED 등기구,고천장 공장등 100W IP65,EA,10,4
+BAT-12V,UPS 배터리,12V 100Ah 밀폐형 납축,EA,6,4
+IO-DI32,PLC 입력카드,DI 32점 DC24V,EA,2,1
+OIL-INS,절연유,변압기용 광유 1종 2호,L,200,60
+CBL-TIE,케이블타이,300mm 100ea/PK,PK,20,5

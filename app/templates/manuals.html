@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}도면·매뉴얼 자료실{% endblock %}
+{% block content %}
+<h1 class="page-title">도면·매뉴얼 자료실</h1>
+<form method="get" class="card filters">
+  <input type="search" name="q" value="{{ q }}" placeholder="제목·파일명·설비명 검색" aria-label="검색어">
+  <div class="grid2">
+    <select name="equipment" aria-label="설비">
+      <option value="">전체 설비</option>
+      {% for line, eqs in eq_groups %}
+      <optgroup label="{{ line }}">
+        {% for e in eqs %}<option value="{{ e.code }}" {% if eq == e.code %}selected{% endif %}>{{ e.name }} ({{ e.code }})</option>{% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+    <select name="doc_type" aria-label="문서유형">
+      <option value="">전체 유형</option>
+      {% for t in doc_types %}<option value="{{ t }}" {% if dt == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="btn-row">
+    <button type="submit" class="btn btn-primary">검색</button>
+    {% if q or eq or dt %}<a class="btn btn-ghost" href="{{ url_for('manuals') }}">초기화</a>{% endif %}
+  </div>
+</form>
+
+<p class="muted doc-note">{{ items|length }}건 · 블루투스 접속은 느리므로 <span class="big-tag">큰 파일</span>(1MB 이상)은 꼭 필요할 때만 받아 주십시오.</p>
+{% if items %}
+<ul class="doc-list card">
+  {% for m in items %}
+  <li>
+    <div class="doc-info">
+      <span class="badge d-type">{{ m.doc_type }}</span> <b>{{ m.title }}</b>{% if m.version %} <small class="muted">v{{ m.version }}</small>{% endif %}<br>
+      <small class="muted">
+        {% if m.equipment_code %}<a href="{{ url_for('equipment_detail', code=m.equipment_code) }}">{{ m.equipment_name or m.equipment_code }}</a>{% else %}공통{% endif %}
+        · <span class="doc-file">{{ m.filename }}</span> · {{ (m.uploaded_at or '')[:10] }}
+      </small>
+      {% if m.exists %}<div>{% set sz = manual_size(m.filename) %}{% if sz is not none %}<span class="doc-size">{{ sz|filesize }}</span>{% if sz >= BIG_FILE %} <span class="big-tag" title="블루투스 접속에서는 받는 데 시간이 오래 걸립니다">큰 파일</span>{% endif %}{% endif %}</div>{% endif %}
+    </div>
+    <div class="doc-btns">
+      {% if not m.exists %}
+        <span class="warn-tag">파일 없음</span>
+      {% else %}
+        {% if viewable(m.filename) %}<a class="btn btn-ghost" href="{{ url_for('manual_view', mid=m.id) }}" target="_blank" rel="noopener">보기</a>{% endif %}
+        <a class="btn btn-primary" href="{{ url_for('manual_download', mid=m.id) }}">다운로드</a>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="card empty"><p>조건에 맞는 자료가 없습니다.</p></div>
+{% endif %}
+{% endblock %}

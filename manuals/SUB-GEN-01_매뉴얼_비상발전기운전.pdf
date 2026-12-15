@@ -1,0 +1,99 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (SUB-GEN-01 Emergency Generator - Operation Manual \(Rev.1\)) /Author (Electrical Maintenance Team - EDUCATIONAL SAMPLE) /Subject (Educational fictitious material) /Producer (FinalProject sample generator) >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HYGoThic-Medium /Encoding /UniKS-UCS2-H /DescendantFonts [7 0 R] >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HYGoThic-Medium /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 1 >> /FontDescriptor 8 0 R /DW 1000 >>
+endobj
+8 0 obj
+<< /Type /FontDescriptor /FontName /HYGoThic-Medium /Flags 4 /FontBBox [-6 -145 1003 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 880 /StemV 93 >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3495 >>
+stream
+0.80 0.12 0.12 rg 40 800 515 22 re f
+BT 1 1 1 rg /F2 10 Tf 48 807 Td (EDUCATIONAL FICTITIOUS MATERIAL - NOT FOR ACTUAL OPERATION) Tj ET
+BT 0.70 0.05 0.05 rg /F3 10 Tf 48 784 Td <AD50C721C6A90020AC00C0C10020C790B8CC00200028C2E4C81C0020C124BE44002C0020D68CC0AC002C0020C81CD488ACFC0020BB34AD000029> Tj ET
+0 0 0 RG 0.6 w 40 772 m 555 772 l S
+BT 0 0 0 rg /F2 12 Tf 48 754 Td (SUB-GEN-01 Emergency Generator - Operation Manual \(Rev.1\)) Tj ET
+0 0 0 RG 0.5 w 40 60 m 555 60 l S
+BT 0 0 0 rg /F1 8 Tf 40 46 Td (SUB-GEN-01 Emergency Generator - Operation Manual \(Rev.1\)   |   page 1 / 1) Tj ET
+BT 0 0 0 rg /F2 15 Tf 50 735 Td (Emergency Diesel Generator \(SUB-GEN-01\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 50 712 Td (Document No. EM-SUB-GEN-001   Revision 1   Fictitious plant: common utility) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 684 Td (1. Ratings \(fictitious\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 665 Td (- 500 kW, 380 V, 3 phase 4 wire, 60 Hz, auto start on power failure \(ATS\)) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 651 Td (- Starting battery: 24 V system \(2 x 12 V\), float charger 27.0 V) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 623 Td (2. Monthly no-load test run) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 604 Td (- 1\) Inform control room. Set ATS to TEST position \(load is not transferred\).) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 590 Td (- 2\) Check starting battery voltage BEFORE start: 24.0 V or more. Below 24.0 V = caution.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 576 Td (- 3\) Start. One start attempt within 10 s is normal. 2nd attempt needed = record as caution.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 562 Td (- 4\) Run 10 minutes. Record voltage, frequency, coolant temperature, alarms.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 548 Td (- 5\) Stop, return ATS to AUTO, confirm 'AUTO READY' lamp.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 50 520 Td (3. Acceptance criteria) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 56.0 501 Td (Item) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 141.4 501 Td (Normal) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 216.7 501 Td (Caution) Tj ET
+BT 0 0 0 rg /F2 9.0 Tf 281.0 501 Td (Abnormal) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 497 m 536 497 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 487 Td (Output voltage) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 141.4 487 Td (361 - 399 V) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 216.7 487 Td (+-5 to 10 %) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 281.0 487 Td (out of 10 %) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 483 m 536 483 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 473 Td (Frequency) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 141.4 473 Td (59.5 - 60.5 Hz) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 216.7 473 Td (59 - 61 Hz) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 281.0 473 Td (out of range) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 469 m 536 469 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 459 Td (Starting battery) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 141.4 459 Td (24.0 V or more) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 216.7 459 Td (23.0 - 24.0 V) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 281.0 459 Td (below 23.0 V) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 455 m 536 455 l S
+BT 0 0 0 rg /F1 9.0 Tf 56.0 445 Td (Start attempts) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 141.4 445 Td (1) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 216.7 445 Td (2) Tj ET
+BT 0 0 0 rg /F1 9.0 Tf 281.0 445 Td (start failure) Tj ET
+0.75 0.75 0.75 RG 0.4 w 52 441 m 536 441 l S
+BT 0 0 0 rg /F2 11.5 Tf 50 417 Td (4. Battery replacement) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 398 Td (- Replace both batteries at the same time every 4 years or when voltage stays below 24.0 V after charge.) Tj ET
+BT 0 0 0 rg /F1 9.5 Tf 62 384 Td (- Disconnect negative terminal first, connect it last. Tighten terminals and apply terminal grease.) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000554 00000 n 
+0000000679 00000 n 
+0000000865 00000 n 
+0000001039 00000 n 
+0000001186 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 5 0 R >>
+startxref
+4733
+%%EOF

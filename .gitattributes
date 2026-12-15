@@ -1,0 +1,7 @@
+# 바이너리 파일은 줄바꿈 변환 금지 (PDF xref 오프셋 보호)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.db binary
+# 배치 파일은 CRLF 유지
+*.bat text eol=crlf

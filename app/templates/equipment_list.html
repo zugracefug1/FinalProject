@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}설비이력{% endblock %}
+{% block content %}
+<h1 class="page-title">설비 이력 <small class="muted">{{ total }}대</small></h1>
+<input type="search" class="filter-input" id="eq-filter" placeholder="설비명·코드 검색" aria-label="설비 검색">
+{% for line, eqs in groups %}
+<section class="card line-group" data-line>
+  <h2>{{ line }} <small class="muted">{{ eqs|length }}대</small></h2>
+  <ul class="eq-list">
+    {% for e in eqs %}
+    <li data-search="{{ e.name }} {{ e.code }} {{ e.location or '' }} {{ e.category or '' }}">
+      <a href="{{ url_for('equipment_detail', code=e.code) }}">
+        <span class="eq-main"><b>{{ e.name }}</b><small class="muted">{{ e.code }}{% if e.location %} · {{ e.location }}{% endif %}{% if e.category %} · {{ e.category }}{% endif %}</small></span>
+        <span class="eq-side">
+          <span>{{ e.jobs }}건{% if e.failures %} · <em class="fail">고장 {{ e.failures }}</em>{% endif %}</span>
+          <small class="muted">{{ e.last_date or '작업 기록 없음' }}</small>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<div class="card empty"><p>등록된 설비가 없습니다. data/seed/equipment.csv 를 준비해 주십시오.</p></div>
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script>WL.initFilter("eq-filter");</script>{% endblock %}

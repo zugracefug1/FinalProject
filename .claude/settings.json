@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe tools/*)",
+      "Bash(./.venv/Scripts/python.exe tools/*)",
+      "Read(./output/**)",
+      "Write(./output/**)"
+    ],
+    "deny": [
+      "Edit(./data/worklog.db)",
+      "Write(./data/worklog.db)",
+      "Bash(sqlite3)",
+      "Bash(sqlite3 *)",
+      "Bash(sqlite3.exe *)",
+      "Bash(* sqlite3 *)"
+    ]
+  }
+}
