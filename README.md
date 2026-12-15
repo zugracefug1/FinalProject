@@ -18,15 +18,15 @@
 | 휴대폰 접속 | **블루투스 PAN 주소에만** 바인딩(유선·무선 LAN 불가), 모바일 화면, 홈 화면에 추가 |
 | 관리자 에이전트 | Claude Code 에이전트 5종·스킬 8종으로 정리·점검·보고서 작성 |
 
-## 실행
-```bat
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-실행.bat              :: PC 전용 (http://127.0.0.1:5000)
-실행_블루투스.bat      :: 휴대폰 블루투스 접속 (PAN 연결 후)
-```
-처음 실행하면 `data/worklog.db` 가 만들어집니다. 시연 데이터는
-`.venv\Scripts\python.exe tools\샘플생성.py --reset-all` 로 생성합니다.
+## 설치·실행 (Windows)
+1. [Releases](https://github.com/zugracefug1/FinalProject/releases)에서 최신 `FinalProject_v1.0.zip` 을 내려받아 압축을 풉니다.
+2. Python 3.11 이상이 필요합니다(설치 시 "Add python.exe to PATH" 체크).
+3. `설치.bat` 을 한 번 실행합니다 → 가상환경·패키지 설치·시연 데이터 생성(인터넷 필요).
+4. `실행.bat` → 브라우저에서 http://127.0.0.1:5000 이 열립니다.
+   - 휴대폰(블루투스 PAN 연결 후): `실행_블루투스.bat`
+5. AI 정리 기능: 웹앱 **[AI 설정]** 에 Google API 키(Google AI Studio 발급)를 입력하고 [연결 시험]을 누릅니다.
+
+시연 데이터를 처음 상태로 되돌리려면 `.venv\Scripts\python.exe tools\샘플생성.py --reset-all`.
 
 ## Claude Code 스킬 (관리자)
 | 스킬 | 담당 에이전트 | 하는 일 |
